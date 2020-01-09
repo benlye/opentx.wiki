@@ -40,6 +40,7 @@ https://www.liquidweb.com/kb/install-pip-windows/
 ## Install PyQt4 (32-bit)
 https://sourceforge.net/projects/pyqt/files/PyQt4/PyQt-4.11.4/PyQt4-4.11.4-gpl-Py2.7-Qt4.8.7-x32.exe/download
 * Newer PyQt4 releases do not include an installer.  The last version with an installer was PyQt4-4.11.4.
+* When the installation finishes remove `C:\python27\Lib\site-packages\PyQt4` from the system PATH
 
 ## Install PThreads
 ftp://sourceware.org/pub/pthreads-win32/pthreads-w32-2-8-0-release.exe
