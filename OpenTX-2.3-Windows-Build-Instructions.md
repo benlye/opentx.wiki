@@ -1,32 +1,51 @@
 # Preparing the Build Environment
 
-To build OpenTX on Windows you will need Visual Studio installed.  If you do not already have a copy you can install the Community edition for free.  If you already have Visual Studio installed you can skip this step.
+To build OpenTX on Windows you will need Visual Studio installed and a number of other tools installed.  These instructions assume that you are starting from a clean slate, with nothing installed.  If you already have one of the build environment tools installed you may need to adapt the instructions accordingly.
 
-1. Install Visual Studio 2019, Community Edition
-   https://visualstudio.microsoft.com/downloads/
-   * Select "Custom" installation, under "Programming languages" select "Visual C++"
-   * You can de-select "Microsoft Foundation Classes for C++" in the child elements to save about 2GB of disk space.
+## Install Visual Studio 2019, Community Edition
+https://visualstudio.microsoft.com/downloads/
+* Select "Custom" installation, under "Programming languages" select "Visual C++"
+* You can de-select "Microsoft Foundation Classes for C++" in the child elements to save about 2GB of disk space.
 
-1. Install Qt, including the Visual Studio tools
-   1. Download the Qt Online Installer from https://www.qt.io/download-qt-installer
-   1. De-select all components
-   1. Expand the latest version (the top item) and select **MSVC 2017 32-bit**
-   1. Click **Next **to install the selected tools
+## Install Qt, including the Visual Studio tools
+1. Download the Qt Online Installer from https://www.qt.io/download-qt-installer
+1. De-select all components
+1. Expand the latest version (the top item) and select **MSVC 2017 32-bit**
+1. Expand Developer and Designer Tools and select **MinGW 7.3.0 32-bit**
+1. Click **Next** to install the selected tools
 
-1. Install MinGW-w64
+When the installation is finished, add these folders to the system PATH:
+* `C:\Qt\Tools\mingw730_32\bin`
+* `C:\Qt\Tools\QtCreator\bin`
 
-1. Install CMAKE
+## Install CMAKE
+https://cmake.org/download/
+* Choose the latest Windows x64 or x86 installer as appropriate for your system
+* During the installation check the option to **Add cmake to the path for all users**
 
-1. Install Python 2.7 (32-bit)
+## Install the latest Python 2.7 x86 Release
+https://www.python.org/downloads/windows/
+* Install for all users
+* Add python.exe to the path
 
-1. Install PIP
+## Install PIP
+https://www.liquidweb.com/kb/install-pip-windows/
 
-1. Install PyQt4 (32-bit)
+## Install Python packages with PIP
+* `pip install pillow`
+* `pip install clang`
 
-1. Install PThreads
+## Install PyQt4 (32-bit)
+https://sourceforge.net/projects/pyqt/files/PyQt4/PyQt-4.11.4/PyQt4-4.11.4-gpl-Py2.7-Qt4.8.7-x32.exe/download
+* Newer PyQt4 releases do not include an installer.  The last version with an installer was PyQt4-4.11.4.
 
-1. Install GCC for ARM
+## Install PThreads
+ftp://sourceware.org/pub/pthreads-win32/pthreads-w32-2-8-0-release.exe
+* Extract to C:\Programs\pthreads
 
-1. Install LibSDL
+## Install GCC for ARM
+https://launchpad.net/gcc-arm-embedded/4.7/4.7-2013-q3-update/+download/gcc-arm-none-eabi-4_7-2013q3-20130916-win32.exe
+* Select "Add path to environment variable"
 
-1. Install CLANG
+## Install LibSDL
+
