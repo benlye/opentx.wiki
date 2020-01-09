@@ -1,6 +1,8 @@
 # Preparing the Build Environment
 
-To build OpenTX on Windows you will need Visual Studio installed and a number of other tools installed.  These instructions assume that you are starting from a clean slate, with nothing installed.  If you already have one of the build environment tools installed you may need to adapt the instructions accordingly.
+To build OpenTX on Windows you will need Visual Studio installed and a number of other tools installed.  
+
+These instructions assume that you are starting from a clean slate, with nothing installed.  If you already have one of the build environment tools installed you may need to adapt the instructions accordingly.
 
 ## Install Visual Studio 2019, Community Edition
 https://visualstudio.microsoft.com/downloads/
@@ -48,4 +50,7 @@ https://launchpad.net/gcc-arm-embedded/4.7/4.7-2013-q3-update/+download/gcc-arm-
 * Select "Add path to environment variable"
 
 ## Install LibSDL
-
+http://www.libsdl.org/download-1.2.php
+1. Download the Win32 Visual C++ Development Libraries
+1. Unzip SDL-x.x.xx-win32.zip to "C:\Programs\SDL" (x.x.xx represents version number, get the latest)
+1. Copy the files from `lib\x86` to `lib`
