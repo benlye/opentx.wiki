@@ -60,11 +60,6 @@ https://github.com/opentx/opentx
 
 # Building Radio Firmware
 
-The high-level steps to build the firmware are:
-1. Create a folder to place the build files in
-1. Configure the build
-1. Compile the firmware
-
 ## Configuring the build
 `cmake` is used to configure the build.
 
@@ -114,10 +109,6 @@ mingw32-make -C %BUILDPATH% -j %NUMBER_OF_PROCESSORS% firmware
 ```
 
 # Building Companion
-The high-level steps to build the companion are:
-1. Create a folder to place the build files in
-1. Configure the build
-1. Compile Companion
 
 ## Configuring the build
 `cmake` is used to configure the build.  It will create a Visual Studio solution file and several project files.
