@@ -68,6 +68,7 @@ https://github.com/opentx/opentx
 
 ### Example
 For example, to configure the firmware build for the Jumper T16:
+
 `cmake -G "MinGW Makefiles" -S C:\Temp\opentx -B C:\Temp\OpenTX-Firmware -DCMAKE_PREFIX_PATH=C:\qt\5.12.6\msvc2017 -DDISABLE_COMPANION=YES -DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES`
 
 ## Compiling the Firmware
