@@ -54,4 +54,3 @@ https://launchpad.net/gcc-arm-embedded/4.7/4.7-2013-q3-update/+download/gcc-arm-
 http://www.libsdl.org/download-1.2.php
 1. Download the Win32 Visual C++ Development Libraries
 1. Unzip SDL-x.x.xx-win32.zip to "C:\Programs\SDL" (x.x.xx represents version number, get the latest)
-1. Copy the files from `lib\x86` to `lib`
