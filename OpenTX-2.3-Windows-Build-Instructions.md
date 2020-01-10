@@ -54,3 +54,119 @@ https://launchpad.net/gcc-arm-embedded/4.7/4.7-2013-q3-update/+download/gcc-arm-
 http://www.libsdl.org/download-1.2.php
 1. Download the Win32 Visual C++ Development Libraries
 1. Unzip SDL-x.x.xx-win32.zip to "C:\Programs\SDL" (x.x.xx represents version number, get the latest)
+
+## 11. Clone or download the OpenTX source
+https://github.com/opentx/opentx
+
+# Building Radio Firmware
+
+The high-level steps to build the firmware are:
+1. Create a folder to place the build files in
+1. Configure the build
+1. Compile the firmware
+
+## Configuring the build
+`cmake` is used to configure the build.
+
+### Syntax
+`cmake -G "MinGW Makefiles" -S [path to source] -B [path to build folder] -DCMAKE_PREFIX_PATH=[path to Qt MSVC2017 folder] -DDISABLE_COMPANION=YES [build options]`
+
+### Example
+For example, to configure the firmware build for the Jumper T16:
+`cmake -G "MinGW Makefiles" -S C:\Temp\opentx -B C:\Temp\OpenTX-Firmware -DCMAKE_PREFIX_PATH=C:\qt\5.12.6\msvc2017 -DDISABLE_COMPANION=YES -DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES`
+
+## Compiling the Firmware
+`mingw32-make` is used to compile the firmware.
+
+### Syntax
+`mingw32-make -C [path to build folder] -j [number of threads] firmware`
+
+### Example
+For example, to compile the firmware using eight threads:
+
+`mingw32-make -C C:\Temp\OpenTX-Firmware -j 8 firmware`
+
+If the compilation succeeds, `firmware.bin` will be located in the root of the build folder.
+
+## Example Compilation Script
+```batchfile
+@ECHO OFF
+REM Path where the firmware will be built
+SET BUILDPATH=C:\Temp\OpenTX-Firmware
+
+REM Path where the OpenTX source can be found
+SET SRCPATH=%USERPROFILE%\GitHub\opentx
+
+REM Path where the Qt compiler tools can be found
+SET QTPATH=C:\Qt\5.12.6
+
+REM Firmware build options
+SET CMAKEOPTIONS=-DDISABLE_COMPANION=YES -DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES
+
+REM Make the Firmware build folder
+MKDIR %BUILDPATH%
+
+REM Configure the build
+cmake -G "MinGW Makefiles" -S %SRCPATH% -B %BUILDPATH% -DCMAKE_PREFIX_PATH=%QTPATH%\msvc2017 %CMAKEOPTIONS%
+
+REM Build the firmware, using the maximum number of cores
+mingw32-make -C %BUILDPATH% -j %NUMBER_OF_PROCESSORS% firmware
+```
+
+# Building Companion
+The high-level steps to build the companion are:
+1. Create a folder to place the build files in
+1. Configure the build
+1. Compile Companion
+
+## Configuring the build
+`cmake` is used to configure the build.  It will create a Visual Studio solution file and several project files.
+
+### Syntax
+`cmake -A win32 -S [path to source] -B [path to build folder] -DCMAKE_PREFIX_PATH=[path to Qt MSVC2017 folder] [build options]`
+
+### Example
+For example, to configure the build for the Jumper T16 (in order to build the T16 simulator library):
+
+`cmake -A win32 -S C:\Temp\opentx -B C:\Temp\OpenTX-Firmware -DCMAKE_PREFIX_PATH=C:\qt\5.12.6\msvc2017 -DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES`
+
+## Compiling Companion
+The easiest way to compile Companion is by building the **INSTALL** project.  
+
+At the end of the build the Companion and Simulator executable files will be in the **Releases **sub-folder of the build folder.
+
+**Note:** At this time building the INSTALL project does not actually put all the required DLL files in the output folder.  A simple way to overcome this is to build the project using a script which finishes the build by putting all the dependencies in the Releases folder.
+
+## Example Compilation Script
+```batchfile
+@ECHO OFF
+REM Path where Companion will be built
+SET BUILDPATH=C:\Temp\OpenTX-Companion
+
+REM Path where the OpenTX source can be found
+SET SRCPATH=%USERPROFILE%\GitHub\opentx
+
+REM Path where the Qt compiler tools can be found
+SET QTPATH=C:\Qt\5.12.6
+
+REM Companion build options
+SET CMAKEOPTIONS=-DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES
+
+REM Make the Companion build folder
+MKDIR %BUILDPATH%
+
+REM Import the Visual Studio command line build environment
+CALL "%ProgramFiles(x86)%\Microsoft Visual Studio\2019\Professional\Common7\Tools\VsMSBuildCmd.bat"
+
+REM Configure the build
+cmake -A win32 -S %SRCPATH% -B %BUILDPATH% -DCMAKE_PREFIX_PATH=%QTPATH%\msvc2017 %CMAKEOPTIONS%
+
+REM Build the INSTALL project
+msbuild %BUILDPATH%\INSTALL.vcxproj /t:Build /p:Configuration=Release
+
+REM Move the resource DLLs into the Release folder
+MOVE %BUILDPATH%\*.dll %BUILDPATH%\Release
+
+REM Install the Qt dependencies in the Release folder
+%QTPATH%\bin\windeployqt.exe --no-translations --no-opengl-sw --no-system-d3d-compiler --no-angle --no-compiler-runtime -dir "%BUILDPATH%\Release" %BUILDPATH%\companion.exe %BUILDPATH%\simulator.exe
+```
