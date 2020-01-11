@@ -6,8 +6,7 @@ These instructions assume that you are starting from a clean slate, with nothing
 
 ## 1. Install Visual Studio 2019, Community Edition
 https://visualstudio.microsoft.com/downloads/
-* Select "Custom" installation, under "Programming languages" select "Visual C++"
-* You can de-select "Microsoft Foundation Classes for C++" in the child elements to save about 2GB of disk space.
+* Under **Workloads** select **Desktop development with C++**
 
 ## 2. Install Qt, including the Visual Studio tools and MinGW
 1. Download the Qt Online Installer from https://www.qt.io/download-qt-installer
