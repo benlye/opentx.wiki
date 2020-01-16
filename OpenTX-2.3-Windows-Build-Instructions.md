@@ -1,6 +1,6 @@
 # Preparing the Build Environment
 
-To build OpenTX on Windows you will need Visual Studio installed and a number of other tools installed.  
+To build OpenTX 2.3 on Windows using Microsoft Visual Studio and associated tools please follow the steps listed below.
 
 These instructions assume that you are starting from a clean slate, with nothing installed.  If you already have one of the build environment tools installed you may need to adapt the instructions accordingly.
 
@@ -25,42 +25,46 @@ https://cmake.org/download/
 * During the installation check the option to **Add cmake to the path for all users**
 
 ## 4. Install the latest Python 2.7 x86 Release
-https://www.python.org/downloads/windows/
+https://www.python.org/downloads/release/python-2717/
 * Install for all users
-* Add python.exe to the path
 
-## 5. Install PIP
-https://www.liquidweb.com/kb/install-pip-windows/
+When the installation is finished, add these folders to the system PATH:
+* `C:\Python27`
+* `C:\Python27\Scripts`
 
-## 6. Install Python packages with PIP
-* `pip install pillow`
-* `pip install clang`
+## 5. Install Python packages with PIP
+For the following step open a cmd.exe Prompt by using Right click and select Run as administrator
+* `pip install pillow clang`
 
-## 7. Install PyQt4 (32-bit)
+This should finish with a listing that pillow and clang packages were succesfully installed
+* You can ignore the warnings listed that pip has an updated version available
+
+## 6. Install PyQt4 (32-bit)
 https://sourceforge.net/projects/pyqt/files/PyQt4/PyQt-4.11.4/PyQt4-4.11.4-gpl-Py2.7-Qt4.8.7-x32.exe/download
 * Newer PyQt4 releases do not include an installer.  The last version with an installer was PyQt4-4.11.4.
 * When the installation finishes remove `C:\python27\Lib\site-packages\PyQt4` from the system PATH
 
-## 8. Install PThreads
+## 7. Download PThreads and Extract all Files
 ftp://sourceware.org/pub/pthreads-win32/pthreads-w32-2-8-0-release.exe
-* Extract to C:\Programs\pthreads
+* Using 7-Zip or similar open above .exe file and Extract contents to "C:\Programs\pthreads"
 
-## 9. Install GCC for ARM
+## 8. Install GCC for ARM
 https://launchpad.net/gcc-arm-embedded/4.7/4.7-2013-q3-update/+download/gcc-arm-none-eabi-4_7-2013q3-20130916-win32.exe
-* Select "Add path to environment variable"
+* During the installation - Select "Add path to environment variable"
 
-## 10. Install LibSDL
+## 9. Install LibSDL
 http://www.libsdl.org/download-1.2.php
-1. Download the Win32 Visual C++ Development Libraries
-1. Unzip SDL-x.x.xx-win32.zip to "C:\Programs\SDL" (x.x.xx represents version number, get the latest)
+1. Under **Development Libraries:** - Download the Win32 (Visual C++)
+1. Unzip SDL-devel-x.x.xx-VC.zip to "C:\Programs\SDL" (x.x.xx represents version number, get the latest)
 
-## 11. Clone or download the OpenTX source
+## 10. Clone or download the OpenTX source
 https://github.com/opentx/opentx
 
 # Building Radio Firmware
+For the following steps open a cmd.exe Prompt by using Right click and select Run as administrator
 
 ## Configuring the build
-`cmake` is used to configure the build.
+* cmake is used to configure the build.
 
 ### Syntax
 `cmake -G "MinGW Makefiles" -S [path to source] -B [path to build folder] -DCMAKE_PREFIX_PATH=[path to Qt MSVC2017 folder] -DDISABLE_COMPANION=YES [build options]`
@@ -71,7 +75,7 @@ For example, to configure the firmware build for the Jumper T16:
 `cmake -G "MinGW Makefiles" -S C:\Temp\opentx -B C:\Temp\OpenTX-Firmware -DCMAKE_PREFIX_PATH=C:\qt\5.12.6\msvc2017 -DDISABLE_COMPANION=YES -DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES`
 
 ## Compiling the Firmware
-`mingw32-make` is used to compile the firmware.
+* mingw32-make is used to compile the firmware.
 
 ### Syntax
 `mingw32-make -C [path to build folder] -j [number of threads] firmware`
@@ -109,22 +113,27 @@ mingw32-make -C %BUILDPATH% -j %NUMBER_OF_PROCESSORS% firmware
 ```
 
 # Building Companion
+For the following steps open a cmd.exe Prompt by using Right click and select Run as administrator
 
 ## Configuring the build
-`cmake` is used to configure the build.  It will create a Visual Studio solution file and several project files.
+* cmake is used to configure the build.  It will create a Visual Studio solution file and several project files.
 
 ### Syntax
 `cmake -A win32 -S [path to source] -B [path to build folder] -DCMAKE_PREFIX_PATH=[path to Qt MSVC2017 folder] [build options]`
 
-### Example
-For example, to configure the build for the Jumper T16 (in order to build the T16 simulator library):
+### Examples
+For example, to configure the build for the Jumper T16 (and in order to build the T16 simulator library):
 
-`cmake -A win32 -S C:\Temp\opentx -B C:\Temp\OpenTX-Firmware -DCMAKE_PREFIX_PATH=C:\qt\5.12.6\msvc2017 -DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES`
+`cmake -A win32 -S C:\Temp\opentx -B C:\Temp\OpenTX-Companion -DCMAKE_PREFIX_PATH=C:\qt\5.12.6\msvc2017 -DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES`
+
+A second example, to configure build for Taranis X9D+ (not 2019) with "noheli" option (and to build the X9D+ sim library):
+
+`cmake -A win32 -S C:\Temp\opentx -B C:\Temp\OpenTX-Companion -DCMAKE_PREFIX_PATH=C:\qt\5.12.6\msvc2017 -DPCB=X9D+ -DPCBREV=2014 -DHELI=NO`
 
 ## Compiling Companion
 The easiest way to compile Companion is by building the **INSTALL** project.  
 
-At the end of the build the Companion and Simulator executable files will be in the **Releases **sub-folder of the build folder.
+At the end of the build the Companion and Simulator executable files will be in the **Releases** sub-folder of the build folder.
 
 **Note:** At this time building the INSTALL project does not actually put all the required DLL files in the output folder.  A simple way to overcome this is to build the project using a script which finishes the build by putting all the dependencies in the Releases folder.
 
@@ -142,12 +151,13 @@ SET QTPATH=C:\Qt\5.12.6
 
 REM Companion build options
 SET CMAKEOPTIONS=-DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES
+REM SET CMAKEOPTIONS=-DPCB=X9D+ -DPCBREV=2014 -DHELI=NO
 
 REM Make the Companion build folder
 MKDIR %BUILDPATH%
 
 REM Import the Visual Studio command line build environment
-CALL "%ProgramFiles(x86)%\Microsoft Visual Studio\2019\Professional\Common7\Tools\VsMSBuildCmd.bat"
+CALL "%ProgramFiles(x86)%\Microsoft Visual Studio\2019\Community\Common7\Tools\VsMSBuildCmd.bat"
 
 REM Configure the build
 cmake -A win32 -S %SRCPATH% -B %BUILDPATH% -DCMAKE_PREFIX_PATH=%QTPATH%\msvc2017 %CMAKEOPTIONS%
@@ -159,5 +169,15 @@ REM Move the resource DLLs into the Release folder
 MOVE %BUILDPATH%\*.dll %BUILDPATH%\Release
 
 REM Install the Qt dependencies in the Release folder
-%QTPATH%\bin\windeployqt.exe --no-translations --no-opengl-sw --no-system-d3d-compiler --no-angle --no-compiler-runtime -dir "%BUILDPATH%\Release" %BUILDPATH%\companion.exe %BUILDPATH%\simulator.exe
+%QTPATH%\msvc2017\bin\windeployqt.exe --no-translations --no-opengl-sw --no-system-d3d-compiler --no-angle --no-compiler-runtime -dir "%BUILDPATH%\Release" %BUILDPATH%\Release\companion.exe %BUILDPATH%\Release\simulator.exe
 ```
+
+# Troubleshooting
+
+## fatal error C1060:
+
+Building Companion on Windows 32bit system you may encounter:
+* **fatal error C1060: compiler is out of heap space**
+1. Open a cmd.exe Prompt by using Right click and select Run as administrator
+1. C:\ > `bcdedit /set IncreaseUserVa 3072`
+1. Restart Windows to enable access to 3GB switch in Win 32bit systems
