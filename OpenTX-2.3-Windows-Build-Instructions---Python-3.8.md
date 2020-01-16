@@ -121,7 +121,7 @@ For the following steps open a cmd.exe Prompt by using Right click and select Ru
 `cmake -A win32 -S [path to source] -B [path to build folder] -DCMAKE_PREFIX_PATH=[path to Qt MSVC2017 folder] [build options]`
 
 ### Examples
-For example, to configure the build for the Jumper T16 (and in order to build the T16 simulator library):
+For example, to configure the build for the Jumper T16 (in order to build the T16 simulator library):
 
 `cmake -A win32 -S C:\Temp\opentx -B C:\Temp\OpenTX-Companion -DCMAKE_PREFIX_PATH=C:\qt\5.12.6\msvc2017 -DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES`
 
