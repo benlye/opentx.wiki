@@ -15,49 +15,48 @@ https://visualstudio.microsoft.com/downloads/
 1. Expand Developer and Designer Tools and select **MinGW 7.3.0 32-bit**
 1. Click **Next** to install the selected tools
 
-When the installation is finished, add these folders to the system PATH:
-* `C:\Qt\Tools\mingw730_32\bin`
-* `C:\Qt\Tools\QtCreator\bin`
+When the installation is finished:
+* Add these folders to the system PATH:
+  * `C:\Qt\Tools\mingw730_32\bin`
+  * `C:\Qt\Tools\QtCreator\bin`
+* Copy `C:\Qt\Tools\QtCreator\bin\libclang.dll` to the Windows System folder
+  * 32-bit Windows - destination is C:\Windows\System
+  * 64-bit Windows - destination is C:\Windows\SysWOW64
 
 ## 3. Install CMAKE
 https://cmake.org/download/
 * Choose the latest Windows x64 or x86 installer as appropriate for your system
 * During the installation check the option to **Add cmake to the path for all users**
 
-## 4. Install the latest Python 2.7 x86 Release
-https://www.python.org/downloads/release/python-2717/
+## 4. Install the latest Python 3.8 x86 Release
+https://www.python.org/downloads/windows/
 * Install for all users
 
 When the installation is finished, add these folders to the system PATH:
-* `C:\Python27`
-* `C:\Python27\Scripts`
+* `C:\Program Files (x86)\python38-32`
+* `C:\Program Files (x86)\python38-32\Scripts`
 
 ## 5. Install Python packages with PIP
 For the following step open a cmd.exe Prompt by using Right click and select Run as administrator
-* `pip install pillow clang`
+* `pip install pillow clang pyqt5`
 
-This should finish with a listing that pillow and clang packages were succesfully installed
+This should finish with a listing that pillow and clang packages were successfully installed
 * You can ignore the warnings listed that pip has an updated version available
 
-## 6. Install PyQt4 (32-bit)
-https://sourceforge.net/projects/pyqt/files/PyQt4/PyQt-4.11.4/PyQt4-4.11.4-gpl-Py2.7-Qt4.8.7-x32.exe/download
-* Newer PyQt4 releases do not include an installer.  The last version with an installer was PyQt4-4.11.4.
-* When the installation finishes remove `C:\python27\Lib\site-packages\PyQt4` from the system PATH
-
-## 7. Download PThreads and Extract all Files
+## 6. Download PThreads and Extract all Files
 ftp://sourceware.org/pub/pthreads-win32/pthreads-w32-2-8-0-release.exe
 * Using 7-Zip or similar open above .exe file and Extract contents to "C:\Programs\pthreads"
 
-## 8. Install GCC for ARM
+## 7. Install GCC for ARM
 https://launchpad.net/gcc-arm-embedded/4.7/4.7-2013-q3-update/+download/gcc-arm-none-eabi-4_7-2013q3-20130916-win32.exe
 * During the installation - Select "Add path to environment variable"
 
-## 9. Install LibSDL
+## 8. Install LibSDL
 http://www.libsdl.org/download-1.2.php
 1. Under **Development Libraries:** - Download the Win32 (Visual C++)
 1. Unzip SDL-devel-x.x.xx-VC.zip to "C:\Programs\SDL" (x.x.xx represents version number, get the latest)
 
-## 10. Clone or download the OpenTX source
+## 9. Clone or download the OpenTX source
 https://github.com/opentx/opentx
 
 # Building Radio Firmware
@@ -122,7 +121,7 @@ For the following steps open a cmd.exe Prompt by using Right click and select Ru
 `cmake -A win32 -S [path to source] -B [path to build folder] -DCMAKE_PREFIX_PATH=[path to Qt MSVC2017 folder] [build options]`
 
 ### Examples
-For example, to configure the build for the Jumper T16 (and in order to build the T16 simulator library):
+For example, to configure the build for the Jumper T16 (in order to build the T16 simulator library):
 
 `cmake -A win32 -S C:\Temp\opentx -B C:\Temp\OpenTX-Companion -DCMAKE_PREFIX_PATH=C:\qt\5.12.6\msvc2017 -DPCB=X10 -DPCBREV=T16 -DINTERNAL_MODULE_MULTI=YES`
 
