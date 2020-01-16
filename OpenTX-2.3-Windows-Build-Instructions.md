@@ -40,7 +40,7 @@ When the installation is finished, add these folders to the system PATH:
 For the following step open a cmd.exe Prompt by using Right click and select Run as administrator
 * `pip install pillow clang pyqt5`
 
-This should finish with a listing that pillow and clang packages were successfully installed
+This should finish with a listing that pillow, clang, and pyqt5 packages were successfully installed
 * You can ignore the warnings listed that pip has an updated version available
 
 ## 6. Download PThreads and Extract all Files
