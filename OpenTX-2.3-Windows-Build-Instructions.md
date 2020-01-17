@@ -20,7 +20,7 @@ When the installation is finished:
   * `C:\Qt\Tools\mingw730_32\bin`
   * `C:\Qt\Tools\QtCreator\bin`
 * Copy `C:\Qt\Tools\QtCreator\bin\libclang.dll` to the Windows System folder
-  * 32-bit Windows - destination is C:\Windows\System
+  * 32-bit Windows - destination is C:\Windows\System32
   * 64-bit Windows - destination is C:\Windows\SysWOW64
 
 ## 3. Install CMAKE
@@ -172,7 +172,6 @@ REM Install the Qt dependencies in the Release folder
 ```
 
 # Troubleshooting
-
 ## fatal error C1060:
 
 Building Companion on Windows 32bit system you may encounter:
